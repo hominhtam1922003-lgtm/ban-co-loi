@@ -14,7 +14,7 @@
     <title>Bán Có Lời · Sổ tính cho quán</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="engine.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="ops.js"></script><script defer src="library.js"></script><script defer src="workspace.js"></script><script defer src="app.js"></script>
   </head>
   <body>
     <header>
@@ -32,20 +32,16 @@
             /></svg
           >Bán Có Lời
         </div>
-        <nav>
-          <button data-page="tea" aria-pressed="true">Giá vốn</button
-          ><button data-page="buy">Giỏ nhập</button
-          ><button data-page="fruit">Nhập táo</button>
-        </nav>
+        <nav aria-label="Sổ quán"><button data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tổng quan</button><button data-page="tea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 6h8M8 11h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg>Giá vốn</button><button data-page="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6zM3 8h5m-5 8h5m3-8h5m-5 5h5"/></svg>Thực đơn</button><button data-page="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6M9 20h.1M18 20h.1"/></svg>Giỏ nhập</button><button data-page="prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h10l9 9-9 9-10-10zM8 9h.1"/></svg>Báo giá</button><button data-page="lots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></svg>Kho hàng</button><button data-page="fees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20l-4-2-3 2-3-2-4 2zM8 7h8M8 12h8"/></svg>Đối soát</button><button data-page="fruit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C0 1 1 16 8 21l4-1 4 1C23 16 24 1 12 7Zm0 0q0-5 5-5"/></svg>Nhập táo</button><button data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v8h18v-8M12 2v14m-5-5 5 5 5-5"/></svg>Dữ liệu</button></nav>
         <button id="guide" class="plain">ⓘ Hướng dẫn</button>
       </div>
     </header>
     <main class="wrap">
-      <div class="hero">
+      <div class="toolbar"><button id="place" title="Đổi khu vực"></button><div><span id="status"></span><button class="primary" id="save">Lưu trên máy</button></div></div><div class="hero">
         <div>
           <small>SỔ TÍNH CHO QUÁN</small>
-          <h1 id="title">Một ly lời bao nhiêu?</h1>
-          <p id="subtitle">Từ giá nhập cả gói đến chi phí cho từng ly.</p>
+          <h1 id="title">Sổ quán hôm nay</h1>
+          <p id="subtitle">Dự toán một lượt bán.</p>
         </div>
         <img
           src="market.svg"
@@ -54,14 +50,7 @@
           alt="Túi nguyên liệu, ly trà sữa và táo đỏ"
         />
       </div>
-      <div class="tools">
-        <span class="badge" id="status">Dữ liệu mẫu · Cần Thơ</span>
-        <div>
-          <button id="save">Lưu trên máy</button>
-          <button id="reset" class="plain">Đặt lại</button>
-        </div>
-      </div>
-      <div class="layout">
+      <div class="notice">Giá & phí nhập tay · Số mẫu chưa xác minh, không phải báo giá trực tiếp.</div><div class="layout">
         <div id="editor"></div>
         <aside>
           <div id="answer" aria-live="polite"></div>

@@ -55,7 +55,7 @@ function initial() {
 }
 const key = "bcl.plan.v1";
 let p = initial(),
-  page = "tea",
+  page = "home",
   dirty = false,
   saved = false,
   timer,
@@ -67,19 +67,7 @@ function toast(text) {
 }
 try {
   const data = JSON.parse(localStorage.getItem(key));
-  if (data) {
-    if (
-      !data.items.every(
-        (x) =>
-          ["g", "ml", "bộ", "cái"].includes(x.unit) &&
-          typeof x.name === "string",
-      ) ||
-      typeof data.place !== "string"
-    )
-      throw Error();
-    BCL.best(data);
-    BCL.fruit(data.fruit);
-    p = data;
+  if (data) { p=verify(data);
     saved = true;
   }
 } catch {
@@ -193,7 +181,7 @@ function ingredients() {
 }
 function sales() {
   return box(
-    "Kế hoạch bán trà sữa",
+    "Kế hoạch bán theo ly",
     grid(
       field("n", "Số ly cần bán", 1, 1, 5000),
       field("sale", "Giá bán / ly (đ)", 1, 1),
@@ -275,7 +263,7 @@ function table(head, rows) {
   );
 }
 function render() {
-  const [title, subtitle] = {
+  const [title, subtitle] = {...titles,
     tea: [
       "Một ly lời bao nhiêu?",
       "Từ giá nhập cả gói đến chi phí cho từng ly.",
@@ -291,7 +279,7 @@ function render() {
   document
     .querySelectorAll("nav button")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.page === page));
-  $("editor").innerHTML =
+  document.body.dataset.page=page; if(titles[page]){extra();return;} $("editor").innerHTML =
     page === "fruit"
       ? fruitForm()
       : (page === "tea"
@@ -308,11 +296,7 @@ function render() {
   compute();
 }
 function compute() {
-  $("status").textContent =
-    (dirty ? "Đã sửa · " : saved ? "Đã lưu · " : "Mẫu · ") +
-    (page === "fruit" ? "Táo giả lập" : p.place) +
-    " · Giá chưa xác minh";
-  $("more").innerHTML = "";
+  stamp(); $("more").innerHTML="";
   if ($("options")) $("options").innerHTML = "";
   if (page !== "fruit")
     p.items.forEach((x, i) => {
@@ -333,7 +317,7 @@ function compute() {
     else {
       if (p.discount > p.sale) throw Error("Giảm giá không được vượt giá bán.");
       const base = BCL.plan(p);
-      const { winner: w, count } = BCL.best(p);
+      const { winner: w, count } = page==="buy"?BCL.best(p):{};
       if (page === "tea") {
         $("answer").innerHTML =
           big(
@@ -399,9 +383,9 @@ function compute() {
         );
       }
     }
-    validated = true;
+    validated = true; stamp();
   } catch (e) {
-    validated = false;
+    validated = false; stamp();
     $("answer").innerHTML = "<b>Chưa thể tính</b><br>" + esc(e.message);
   }
 }
@@ -517,7 +501,7 @@ function quote() {
 }
 function guide() {
   modal(
-    '<h2>Sử dụng sổ tính</h2><p>Chọn Giá vốn để sửa mẫu trà sữa, mở từng nguyên liệu để nhập định lượng và giá. Nhập tiền 25000 hoặc 25.000; lượng 1,5 dùng dấu phẩy. Giá 0 là miễn phí, không phải chưa biết. Chỉ dùng số liệu đã kiểm tra khi quyết định mua.</p><h3>Phương pháp</h3><p>Giá vốn mỗi ly = tổng lượng dùng × giá gói / quy cách / tỷ lệ thu hồi. Làm tròn chi phí mỗi dòng cho cả lượt đến đồng. Tồn và gói tính trước sơ chế, phần dùng tính sau sơ chế. Phí sàn làm tròn từng đơn. Còn lại = giá bán − giảm − phí − biến phí − nguyên liệu − ship nhập phân bổ. Không tự tính thuế.</p><p>Giỏ nhập so tiền mua cả gói. Nhập táo tính chi phí mua + mua thiếu − giá trị dư. Các mẫu độc lập. Không dự báo nhu cầu thực.</p><h3>Nguồn và giới hạn</h3><p>Giá trà và sữa A khởi tạo theo ví dụ niêm yết <a href="https://cafenguyenchatcantho.com/" target="_blank" rel="noreferrer">Copha</a>, chưa xác nhận tại nơi giao. Các số khác là giả định. Không có cập nhật trực tiếp hay liên kết thương mại. Tự kiểm tra phí trên hợp đồng và báo cáo sàn.</p><h3>Dữ liệu của bạn</h3><p>Tính tại trình duyệt. Chỉ lưu một bản trên thiết bị khi nhấn Lưu; bản mới thay bản cũ. Không đồng bộ hay gửi công thức. Tránh lưu trên máy dùng chung. Xóa dữ liệu trình duyệt có thể làm mất bản lưu. Hosting có thể có nhật ký truy cập. Đặt lại sẽ xóa bản lưu của ứng dụng sau khi xác nhận.</p>',
+    '<h2>Sử dụng sổ tính</h2><p>Giá vùng và phí phải nhập thủ công. Chỉ bấm Lưu sau khi đã gửi từng biểu mẫu. Chọn Giá vốn để sửa mẫu trà sữa, mở từng nguyên liệu để nhập định lượng và giá. Nhập tiền 25000 hoặc 25.000; lượng 1,5 dùng dấu phẩy. Giá 0 là miễn phí, không phải chưa biết. Chỉ dùng số liệu đã kiểm tra khi quyết định mua.</p><h3>Phương pháp</h3><p>Giá vốn mỗi ly = tổng lượng dùng × giá gói / quy cách / tỷ lệ thu hồi. Làm tròn chi phí mỗi dòng cho cả lượt đến đồng. Tồn và gói tính trước sơ chế, phần dùng tính sau sơ chế. Phí sàn làm tròn từng đơn. Còn lại = giá bán − giảm − phí − biến phí − nguyên liệu − ship nhập phân bổ. Không tự tính thuế.</p><p>Giỏ nhập so tiền mua cả gói. Nhập táo tính chi phí mua + mua thiếu − giá trị dư. Các mẫu độc lập. Không dự báo nhu cầu thực.</p><h3>Nguồn và giới hạn</h3><p>Giá trà và sữa A khởi tạo theo ví dụ niêm yết <a href="https://cafenguyenchatcantho.com/" target="_blank" rel="noreferrer">Copha</a>, chưa xác nhận tại nơi giao. Các số khác là giả định. Không có cập nhật trực tiếp hay liên kết thương mại. Tự kiểm tra phí trên hợp đồng và báo cáo sàn.</p><h3>Dữ liệu của bạn</h3><p>Tính tại trình duyệt. Chỉ lưu một bản trên thiết bị khi nhấn Lưu; bản mới thay bản cũ. Không đồng bộ hay gửi công thức. Tránh lưu trên máy dùng chung. Xóa dữ liệu trình duyệt có thể làm mất bản lưu. Hosting có thể có nhật ký truy cập. Trong Dữ liệu, Đặt lại sẽ xóa bản lưu của ứng dụng sau khi xác nhận.</p>',
   );
 }
 function navigate(next) {
@@ -566,10 +550,10 @@ document.addEventListener("click", async (e) => {
     case "save":
       if (!validated) return toast("Cần sửa số liệu trước khi lưu.");
       try {
-        localStorage.setItem(key, JSON.stringify(p));
+        localStorage.setItem(key, JSON.stringify(verify(p)));
         saved = true;
         dirty = false;
-        compute();
+        stamp();
         toast("Đã lưu kế hoạch trên máy này.");
       } catch {
         toast("Không thể lưu. Kiểm tra quyền lưu trữ.");
@@ -616,4 +600,4 @@ new IntersectionObserver((entries) =>
       entries[0].isIntersecting || entries[0].boundingClientRect.top < 0,
     ),
 ).observe($("answer"));
-render();
+setup(); render();
