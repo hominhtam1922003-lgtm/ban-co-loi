@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tính giá vốn theo định lượng, tối ưu giỏ nguyên liệu và so kịch bản nhập hàng cho quán nhỏ."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Bán Có Lời · Sổ tính cho quán</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="13" fill="#075748" />
+            <path
+              d="M9 25l9-9 5 5 8-10m-8 0h8v8M10 31h20"
+              stroke="#c7f497"
+              stroke-width="3.3"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >Bán Có Lời
+        </div>
+        <nav>
+          <button data-page="tea" aria-pressed="true">Giá vốn</button
+          ><button data-page="buy">Giỏ nhập</button
+          ><button data-page="fruit">Nhập táo</button>
+        </nav>
+        <button id="guide" class="plain">ⓘ Hướng dẫn</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <small>SỔ TÍNH CHO QUÁN</small>
+          <h1 id="title">Một ly lời bao nhiêu?</h1>
+          <p id="subtitle">Từ giá nhập cả gói đến chi phí cho từng ly.</p>
+        </div>
+        <img
+          src="market.svg"
+          width="470"
+          height="210"
+          alt="Túi nguyên liệu, ly trà sữa và táo đỏ"
+        />
+      </div>
+      <div class="tools">
+        <span class="badge" id="status">Dữ liệu mẫu · Cần Thơ</span>
+        <div>
+          <button id="save">Lưu trên máy</button>
+          <button id="reset" class="plain">Đặt lại</button>
+        </div>
+      </div>
+      <div class="layout">
+        <div id="editor"></div>
+        <aside>
+          <div id="answer" aria-live="polite"></div>
+          <div id="more"></div>
+        </aside>
+      </div>
+      <a class="mobile" href="#answer">Xem kết quả ↓</a>
+      <footer>
+        <b>Bán Có Lời</b> · Dự toán, không phải báo cáo kế toán.
+        <button class="plain" id="method">
+          Nguồn, phương pháp & quyền riêng tư
+        </button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <button id="close" class="plain" aria-label="Đóng">✕</button>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
